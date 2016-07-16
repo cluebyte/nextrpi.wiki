@@ -36,5 +36,9 @@ Special properties:
 ### Properties and Functions
 ## AttributeObserver
 ### Properties and Functions
+## Resource
+### Properties and Functions
+## ResourceHandler
+### Properties and Functions
 ## Notes about Storage
 Evennia only supports pickling data stored as Python primitive types, immutable/mutable data structures (literals, lists, dicts, tuples, etc.), which means that the actual attribute information is stored as a dict at the Character-level. The handler abstracts these implementation details away. But at the granular level, the handler has observers attached to it to ensure that we keep the attribute up to date whenever changes are made, such as adding, removing, and updating the attribute with modifiers.
