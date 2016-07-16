@@ -1,39 +1,90 @@
 #Attributes
-## AttributeHandler
-The AttributeHandler allows adding, removing, and pushing updates to the Character for storage. 
+## Installation
 
-AttributeHandler works by keeping an internal cache stored in `attributes` of the attributes that exist on a character. When we call a `get()` on an attribute on the character, we first look for it in the cache. If it does not exist on the cache but it exists on the character, we add it to the cache for future retrieval. If we call `all()` on the handler, we will force the cache to retrieve every attribute that exists on the character, and therefore fill the cache with all existing attributes. 
+## AttributeHandler
+The AttributeHandler allows adding, removing attributes, and pushing updates to the Character for storage. 
+
+AttributeHandler works by keeping an internal cache stored in `attributes` of the attributes that exist on a character. When the AttributeHandler is initialized and when a server reload occurs, the AttributeHandler reloads all the attributes on a character.
 
 When we update the cache, such as adding or removing attributes, we notify the observer to update the attributes stored on the Character-level.
 
 ### Properties and Functions
-- `attr_label` - string of the category name that we store all of our character attributes under
+- `category` - string of the category name that we store all of our character attributes under
 - `attributes` - a dict mapping of Attribute_Name: Attribute() of attributes on a character
+- `char_dbref` - the dbref # of the character object this handler is attached to
+- `character` - decorator to fetch the Character Object that this handler is attached to
 
 Special properties:
-
 - `observer` - observer that uses the [Observer Design pattern](https://en.wikipedia.org/wiki/Observer_pattern) to watch for any changes made to the attribute that requires updating the attribute stored at the Character-Level
 
+The functions available on the AttributeHandler are listed below, please look at the files for more details:
+- `all()` - fetch all attributes on the character
+- `get(name, default=None)` - get an attribute on the character or return default if it isn't found.
+- `add(**kwargs)` - add an attribute to the handler, initializing an Attribute with the kwargs supplied
+- `remove(name)` - remove an attribute by name
+- `notify_observer(type)` - notify the attached observer with a specific notify type to trigger an update
+- `clear()` - clear all attributes on the character and handler
+- `populate_cache()` - populate the cache with all attributes on the character, this is called on server reload and handler initialization
+
 ## Attribute
-Attributes hold a numerical score that represents a character's base proficiency in some relevant characteristic. Some Fantasy games may define attributes as strength, agility, vitality, charisma, and wisdom, while a Star Wars-themed game might define Force-Power, Will, Force Alignment, etc. as attributes.
+Attributes hold a numerical score that represents a character's base proficiency in some relevant characteristic. Some Fantasy games may define attributes as strength, agility, vitality, charisma, and wisdom, while a Star Wars-themed game might define Force-Power, Will, Force Alignment, etc. as attributes. Attributes support a min and max value, which prevents the base and cur_val from exceeding max or min.
 
 ### Properties and Functions
-
 - `base` - the starting value of the attribute
 - `cur_val` - the current value of the attribute, after modifiers have been applied
 - `min` - the floor of the attribute value
 - `max`- the ceiling of the attribute value
 - `modifiers` - a handler that tracks what modifiers are attached to this attribute, and allows adding, and removing modifiers
-- `serialize` - returns a dict representation of the attribute
 
 Special properties:
-
 - `observer` - observer that uses the [Observer Design pattern](https://en.wikipedia.org/wiki/Observer_pattern) to watch for any changes made to the attribute that requires updating the attribute stored at the Character-Level
 
+The functions available on Attribute are listed below, please look at the files for more details:
+- `get_mod(desc, **kwargs)` - get a modifier on the attribute based on filter parameters
+- `add_mod(**kwargs)` - add an attribute to the handler, initializing an Attribute with the kwargs supplied
+- `remove_mod(modifier)` - remove a modifier from the attribute
+- `serialize()` - returns a dict representation of the attribute
+- `notify_observer(type)` - notify the attached observer with a specific notify type to trigger an update
+
 ## ModifierHandler
+The ModifierHandler allows adding, removing modifiers, and pushing updates to the Character for storage. 
+
+When we add or remove a modifier, we trigger an update at the Character-level for the attribute stored.
+
+Internally, we store the modifiers as a List and a dict. We use the dict for quick key look up, and keep a List for convenience methods such as serializing all modifiers.
+
 ### Properties and Functions
+- `modifiers` - dict of all modifiers attached to the attribute
+
+Special properties include:
+- `_raw_modifiers` - this is a private List of all modifiers that exist on the attribute
+
+The functions available on ModifierHandler are listed below, please look at the files for more details:
+- `all()` - get all modifiers on the attribute
+- `add(**raw_mod)` - add a modifier with the dict representation of the mod
+- `remove(modifier)` - remove a modifier from the attribute 
+- `get(desc, **filters)` - get a modifier based on its description and filters
+- `get_modified_val(base_val)` - get the actual modified value based on all the modifiers attached
+- `serialize_all_mods()` - get a List of the dict representations of all the modifiers
+
 ## Modifier
+Modifiers represent a modification on an attribute, such as adding, subtracting, dividing, or multiplying it. 
+
+We subclass Modifiers into AddModifier, SubtractModifier, MultiplyModifier, and DivideModifier. Please see implementation details if you want more information on these subclasses.
+
 ### Properties and Functions
+- `desc` - a descriptive name of the modifier, eg. "the flu", "infection"
+- `val` - the value of the modifier
+- `dbref` - what is the dbref of the object that this modifier originated from
+- `typeclass` - typeclass name of the object that applied the modifier
+
+The functions available on Modifier are listed below, please look at the files for more details:
+- `serialize()` - returns a dict representation of the modifier
+- `get_modified_val(other)` - modifies the `other` value, eg. add_mod.get_modified_val(10) (with add_mod.val = 5) will return 15
+
+Special functions on Modifier:
+- `factory(**kwargs)` - static factory method to create the right modifier according to operator
+
 ## AttributeObserver
 ### Properties and Functions
 ## Resource
