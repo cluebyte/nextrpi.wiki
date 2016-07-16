@@ -41,6 +41,7 @@ The functions available on the AttributeHandler are listed below, please look at
 Attributes hold a numerical score that represents a character's base proficiency in some relevant characteristic. Some Fantasy games may define attributes as strength, agility, vitality, charisma, and wisdom, while a Star Wars-themed game might define Force-Power, Will, Force Alignment, etc. as attributes. Attributes support a min and max value, which prevents the base and cur_val from exceeding max or min.
 
 ### Properties and Functions
+- `name` - name of the attribute (we also store attribute on Character with this name)
 - `base` - the starting value of the attribute
 - `cur_val` - the current value of the attribute, after modifiers have been applied
 - `min` - the floor of the attribute value
