@@ -1,5 +1,17 @@
 #Attributes
 ## Installation
+In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. This function should be decorated with the `lazy_property` decorator. More than one AttributeHandler can be defined on an Object if a unique category is supplied to the constructor. The default category is `attributes`. All attributes will be stored with this category, in order to quickly fetch all attributes associated to the handler.
+
+Example:
+    ```python
+    from evennia.utils import lazy_property
+    from attributes.attribute_handler import AttributeHandler
+        ...
+    class Object(DefaultObject):
+        ...
+        @lazy_property
+        def attribute_handler(self):
+            return AttributeHandler(self)
 
 ## AttributeHandler
 The AttributeHandler allows adding, removing attributes, and pushing updates to the Character for storage. 
@@ -91,7 +103,7 @@ AttributeObserver follows the Observer design pattern to push updates to the cha
 ### Properties and Functions
 - `char_dbref` - dbref of the character that this observer pushes updates to
 - `character` - decorator to fetch the Character Object that this handler is attached to
-
+- `category` - category key that the handler stores attributes under
 The functions available on AttributeObserver are listed below, please look at the files for more details:
 - `notify(type, **kwargs)` - performs an update based on the notify type (CREATE, UPDATE, DELETE)
 
