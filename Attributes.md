@@ -1,5 +1,4 @@
 #Attributes
-
 ## AttributeHandler
 The AttributeHandler allows adding, removing, and pushing updates to the Character for storage. 
 
@@ -31,5 +30,11 @@ Special properties:
 
 - `observer` - observer that uses the [Observer Design pattern](https://en.wikipedia.org/wiki/Observer_pattern) to watch for any changes made to the attribute that requires updating the attribute stored at the Character-Level
 
+## ModifierHandler
+### Properties and Functions
+## Modifier
+### Properties and Functions
+## AttributeObserver
+### Properties and Functions
 ## Notes about Storage
 Evennia only supports pickling data stored as Python primitive types, immutable/mutable data structures (literals, lists, dicts, tuples, etc.), which means that the actual attribute information is stored as a dict at the Character-level. The handler abstracts these implementation details away. But at the granular level, the handler has observers attached to it to ensure that we keep the attribute up to date whenever changes are made, such as adding, removing, and updating the attribute with modifiers.
