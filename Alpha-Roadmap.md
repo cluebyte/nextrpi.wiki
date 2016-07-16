@@ -17,3 +17,5 @@ ALPHA release is intended to provide developers with extensible, common building
 * Design (100%) :white_check_mark:
 * Implementation (70%) :red_circle:
 * Testing (0%) :white_circle:
+** Unit Tests
+** Manual Testing
