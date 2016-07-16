@@ -104,6 +104,7 @@ AttributeObserver follows the Observer design pattern to push updates to the cha
 - `char_dbref` - dbref of the character that this observer pushes updates to
 - `character` - decorator to fetch the Character Object that this handler is attached to
 - `category` - category key that the handler stores attributes under
+
 The functions available on AttributeObserver are listed below, please look at the files for more details:
 - `notify(type, **kwargs)` - performs an update based on the notify type (CREATE, UPDATE, DELETE)
 
