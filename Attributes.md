@@ -86,10 +86,23 @@ Special functions on Modifier:
 - `factory(**kwargs)` - static factory method to create the right modifier according to operator
 
 ## AttributeObserver
+AttributeObserver follows the Observer design pattern to push updates to the character when we need to update the attributes that are stored on the character. This occurs whenever we add/remove an attribute, or when we add/remove a modifier on an attribute. 
+
 ### Properties and Functions
+- `char_dbref` - dbref of the character that this observer pushes updates to
+- `character` - decorator to fetch the Character Object that this handler is attached to
+
+The functions available on AttributeObserver are listed below, please look at the files for more details:
+- `notify(type, **kwargs)` - performs an update based on the notify type (CREATE, UPDATE, DELETE)
+
+Special functions:
+- `_create(attr_name, serialized_data)` - store an attribute on the Character with the attribute name and dict representation of the attribute
+- `_update(attr_name, serialized_data)` - update an attribute on the Character with the attribute name and dict representation
+- `_delete(attr_name)` - delete an attribute on the Character with the attribute name
+
 ## Resource
 ### Properties and Functions
 ## ResourceHandler
 ### Properties and Functions
 ## Notes about Storage
-Evennia only supports pickling data stored as Python primitive types, immutable/mutable data structures (literals, lists, dicts, tuples, etc.), which means that the actual attribute information is stored as a dict at the Character-level. The handler abstracts these implementation details away. But at the granular level, the handler has observers attached to it to ensure that we keep the attribute up to date whenever changes are made, such as adding, removing, and updating the attribute with modifiers.
+Evennia only supports pickling data stored as Python primitive types, immutable/mutable data structures (literals, lists, dicts, tuples, etc.), which means that the actual attribute information is stored as a dict at the Character-level. The handler abstracts these implementation details away. But at the granular level, the AttributeHandler, and Attribute have observers attached to them to ensure that we keep the attribute up to date whenever changes are made, such as adding, removing, and updating the attribute with modifiers.
