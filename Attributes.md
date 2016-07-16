@@ -117,6 +117,20 @@ Special functions:
 - `_delete(attr_name)` - delete an attribute on the Character with the attribute name
 
 ## Resource
+Resources represent attributes on a character that are consumed or used, such as health, or mana. Unlike attributes, resources can have recharge rates, and modifiers on their `min` and `max` member variables.
+
+### Properties and Functions
+- `name` - name of the attribute (we also store attribute on Character with this name)
+- `cur_val` - the current value of the resource
+- `min` - the floor of the attribute value (also an Attribute to support modifiers)
+- `max`- the ceiling of the attribute value (also an Attribute to support modifiers)
+- `will_recharge` - boolean to represent if the resource will currently recharge
+- `recharge_interval` - how long in seconds between each recharge
+- `recharge_rate` - how much will the resource recharge each interval
+
+The functions available on Resource are listed below, please look at the files for more details:
+- TBD
+
 ### Properties and Functions
 ## ResourceHandler
 ### Properties and Functions
