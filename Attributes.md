@@ -78,6 +78,7 @@ The functions available on ModifierHandler are listed below, please look at the 
 - `get(desc, **filters)` - get a modifier based on its description and filters
 - `get_modified_val(base_val)` - get the actual modified value based on all the modifiers attached
 - `serialize_all_mods()` - get a List of the dict representations of all the modifiers
+- `resolve_modified_val(base_val)` - resolve order of operations for the modifiers and calculate the modified value
 
 ## Modifier
 Modifiers represent a modification on an attribute, such as adding, subtracting, dividing, or multiplying it. 
