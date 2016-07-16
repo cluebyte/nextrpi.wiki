@@ -3,12 +3,11 @@
 In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. This function should be decorated with the `lazy_property` decorator. More than one AttributeHandler can be defined on an Object if a unique category is supplied to the constructor. The default category is `attributes`. All attributes will be stored with this category, in order to quickly fetch all attributes associated to the handler.
 
 Example:
-    ```python
     from evennia.utils import lazy_property
     from attributes.attribute_handler import AttributeHandler
-        ...
+
     class Object(DefaultObject):
-        ...
+        # other properties defined
         @lazy_property
         def attribute_handler(self):
             return AttributeHandler(self)
