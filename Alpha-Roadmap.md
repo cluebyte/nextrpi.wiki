@@ -19,3 +19,11 @@ ALPHA release is intended to provide developers with extensible, common building
 * Testing (10%) :red_circle:
  * Unit Tests :red_circle:
  * Manual Tests :white_circle:
+
+## Next Upcoming Feature: Status Effects
+### Completion Status
+* Design (0%) :white_circle:
+* Implementation (0%) :white_circle:
+* Testing (0%) :white_circle:
+ * Unit Tests 
+ * Manual Tests 
