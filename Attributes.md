@@ -1,5 +1,6 @@
 #Attributes
 ## Installation
+### Setup
 In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. This function should be decorated with the `lazy_property` decorator. More than one AttributeHandler can be defined on an Object if a unique category is supplied to the constructor. The default category is `attributes`. All attributes will be stored with this category, in order to quickly fetch all attributes associated to the handler.
 
 Example:
@@ -11,6 +12,34 @@ Example:
         @lazy_property
         def attribute_handler(self):
             return AttributeHandler(self)
+
+### Adding New Attributes
+We currently have two types of attributes: `Attribute` and `Resource`. Attributes represent values that can be modified or remain static. Resources represent ... well, resources, or better recognized as gauges that can be used, such as health, or mana. 
+
+To add an attribute, we need to provide a dict of the `Attribute` or `Resource` to the `add` method, or set it like any other Python class attribute.
+
+    char.db.attribute_handler.str = { 
+                                     'name': "strength"
+                                     'base': 20,
+                                     'min': 0,
+                                     'max': 100,
+                                     'modifiers': [
+                                                   {
+                                                     'desc': 'rabies',
+                                                     'val': 10,
+                                                     'operator': '-',
+                                                     'dbref': 3,
+                                                     'typeclass': "Object"
+                                                   },
+                                                   {
+                                                     'desc': 'paralysis',
+                                                     'val': 0.25,
+                                                     'operator': '*',
+                                                     'dbref': 10,
+                                                     'typeclass': "Script"
+                                                   }],
+                                     'type': "attribute",
+                                    }
 
 ## AttributeHandler
 The AttributeHandler allows adding, removing attributes, and pushing updates to the Character for storage. 
