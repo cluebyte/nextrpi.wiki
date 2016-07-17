@@ -15,7 +15,7 @@ ALPHA release is intended to provide developers with extensible, common building
 ## Current Feature: Attributes
 ### Completion Status
 * Design (100%) :white_check_mark:
-* Implementation (70%) :red_circle:
-* Testing (0%) :white_circle:
- * Unit Tests
- * Manual Tests
+* Implementation (100%) :white_check_mark:
+* Testing (10%) :red_circle:
+ * Unit Tests :red_circle:
+ * Manual Tests :white_circle:
