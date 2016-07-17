@@ -1,6 +1,6 @@
 #Roadmap
 
-ALPHA release is intended to provide developers with extensible, common building blocks for their game.
+ALPHA release is intended to provide developers with extensible, common building blocks for their game. All features will include unit tests and integration tests to ensure that functionality works.
 
 ## Planned Features
 * [Attributes](Attributes)
