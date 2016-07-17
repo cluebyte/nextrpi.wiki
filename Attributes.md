@@ -129,10 +129,16 @@ Resources represent attributes on a character that are consumed or used, such as
 - `recharge_rate` - how much will the resource recharge each interval
 
 The functions available on Resource are listed below, please look at the files for more details:
-- TBD
+- `get_mod(attr_type, desc, **kwargs)` - get a modifier on the min/max based on desc and filter parameters
+- `add_mod(attr_type, **kwargs)` - add a modifier to the min/max, initializing an Attribute with the kwargs supplied
+- `remove_mod(attr_type, modifier)` - remove a modifier from min or max
+- `serialize()` - returns a dict representation of the attribute
+- `notify_observer(type)` - notify the attached observer with a specific notify type to trigger an update
+- `restore()` - restore the resource to max value
+- `deplete()` - deplete the resource to min value
+- `toggle_recharge_on()` - enable recharging
+- `toggle_recharge_off()` - disable recharging
+- `recharge()` - add to the resource's current value by the recharge_rate amount
 
-### Properties and Functions
-## ResourceHandler
-### Properties and Functions
 ## Notes about Storage
 Evennia only supports pickling data stored as Python primitive types, immutable/mutable data structures (literals, lists, dicts, tuples, etc.), which means that the actual attribute information is stored as a dict at the Character-level. The handler abstracts these implementation details away. But at the granular level, the AttributeHandler, and Attribute have observers attached to them to ensure that we keep the attribute up to date whenever changes are made, such as adding, removing, and updating the attribute with modifiers.
