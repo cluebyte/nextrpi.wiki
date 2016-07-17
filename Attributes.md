@@ -16,7 +16,7 @@ Example:
 ### Adding New Attributes
 We currently have two types of attributes: `Attribute` and `Resource`. Attributes represent values that can be modified or remain static. Resources represent ... well, resources, or better recognized as gauges that can be used, such as health, or mana. 
 
-To add an attribute, we need to provide a dict of the `Attribute` or `Resource` to the `add` method, or set it like any other Python class attribute.
+To add an attribute, we need to provide a dict of the `Attribute` or `Resource` to the `add` method, or set it like any other Python class attribute. When we add a resource or attribute, `type` in the dict **must** be specified as either "attribute" or "resource".
 
     char.db.attribute_handler.str = { 
                                      'name': "strength"
@@ -40,6 +40,30 @@ To add an attribute, we need to provide a dict of the `Attribute` or `Resource` 
                                                    }],
                                      'type': "attribute",
                                     }
+
+Or we can add attributes like this:
+
+    char.db.attribute_handler.add({ 
+                                     'name': "strength"
+                                     'base': 20,
+                                     'min': 0,
+                                     'max': 100,
+                                     'modifiers': [
+                                                   {
+                                                     'desc': 'rabies',
+                                                     'val': 10,
+                                                     'operator': '-',
+                                                     'dbref': 3,
+                                                     'typeclass': "Object"
+                                                   },
+                                                   {
+                                                     'desc': 'paralysis',
+                                                     'val': 0.25,
+                                                     'operator': '*',
+                                                     'dbref': 10,
+                                                     'typeclass': "Script"
+                                                   }],
+                                     'type': "attribute"})
 
 ## AttributeHandler
 The AttributeHandler allows adding, removing attributes, and pushing updates to the Character for storage. 
