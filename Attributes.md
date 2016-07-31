@@ -1,7 +1,7 @@
 #Attributes
 ## Installation
 ### Setup
-In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. This function should be decorated with the `lazy_property` decorator. More than one AttributeHandler can be defined on an Object if a unique category is supplied to the constructor. The default name that the attribute handler database attribute will be "attribute_handler". You can feel free to name this to something else for your game (eg. "resource_handler"). **NOTE**: Do not add more than one AttributeHandler with the **SAME** name. If you add more than one attribute handler to an object, you should name both of them unique names, or they'll both be stored as obj.db.attribute_handler and conflict with one another - unexpected behavior will result.
+In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. This function should be decorated with the `lazy_property` decorator. More than one AttributeHandler can be stored on an Object if a unique name is supplied to the constructor. The default name of the attribute stored on an Object will be "attribute_handler". You can feel free to name this to something else for your game (eg. "resource_handler"). **NOTE**: Do not add more than one AttributeHandler with the **SAME** name. If you add more than one attribute handler to an object, you should name both of them unique names, or they'll both be stored as obj.db.attribute_handler and conflict with one another - unexpected behavior will result.
 
 Example:
     from evennia.utils import lazy_property
