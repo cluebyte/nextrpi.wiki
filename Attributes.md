@@ -3,9 +3,9 @@
 ### Setup
 In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. The AttributeHandler will be stored as an attribute on the Object (eg. something that can be accessed via `obj.db.something`). This function should be decorated with the `lazy_property` decorator. 
 
-More than one AttributeHandler can be stored on an Object if a unique name is supplied to the constructor. The default name of the attribute stored on an Object will be "attribute_handler". 
+More than one AttributeHandler can be stored on an Object if a unique name is supplied to the constructor. The default name of the attribute stored on an Object will be "attribute_handler". Please note that you should reserve the database attribute names that you are using to store NextRPI's AttributeHandlers.
 
-**NOTE**: Do not add more than one AttributeHandler with the **SAME** name. If you add more than one attribute handler to an object, you should name both of them unique names, or they'll both be stored as obj.db.attribute_handler and conflict with one another - unexpected behavior will result.
+**NOTE**: Do not add more than one AttributeHandler with the **SAME** database attribute name. If you add more than one of NextRPI's AttributeHandler objects to an Object, you should name them uniquely, or they'll be stored as obj.db.attribute_handler and conflict with one another - unexpected behavior will result.
 
 Example:
     
