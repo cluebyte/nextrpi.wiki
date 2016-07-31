@@ -23,7 +23,9 @@ We currently have two types of attributes: `Attribute` and `Resource`. Attribute
 
 To add an attribute, we need to provide a dict of the `Attribute` or `Resource` to the `add` method, or set it like any other Python class attribute. When we add a resource or attribute, `type` in the dict **must** be specified as either "attribute" or "resource".
 
-    char.db.attribute_handler.str = { 
+Example, assuming we installed AttributeHandler as detailed above in the Installation section:
+
+    char.attribute_handler.add({ 
                                      'name': "strength"
                                      'base': 20,
                                      'min': 0,
@@ -44,7 +46,7 @@ To add an attribute, we need to provide a dict of the `Attribute` or `Resource` 
                                                      'typeclass': "Script"
                                                    }],
                                      'type': "attribute",
-                                    }
+                               })
 
 Or we can add attributes like this:
 
@@ -69,6 +71,24 @@ Or we can add attributes like this:
                                                      'typeclass': "Script"
                                                    }],
                                      'type': "attribute"})
+
+The former is more stable, however, since the actual database attribute name may be different from the defined Object member variable. If you use Evennia's AttributeHandler to try and fetch the database attribute, you must supply the correct `name` parameter you gave when you initialized the handler.
+
+Example:
+
+    class SomeObject(Object):
+        @lazy_property
+        def cool_handler(self):
+            return AttributeHandler(self, name="wicked_fun")
+
+    # assuming that someobj is an Object initialized in Evennia
+
+    # this will result in an error since you are essentially doing:
+    # someobj.attributes.get("cool_handler"), and there is no attribute stored
+    # under that name, it's stored under "wicked_fun", ie. someobj.db.wicked_fun
+    handler = someobj.db.cool_handler
+    # this will find the attribute handler
+    handler = someobj.cool_handler
 
 ## AttributeHandler
 The AttributeHandler allows adding, removing attributes, and pushing updates to the Character for storage. 
