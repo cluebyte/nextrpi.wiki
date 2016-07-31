@@ -182,7 +182,6 @@ The functions available on Resource are listed below, please look at the files f
 - `add_mod(attr_type, **kwargs)` - add a modifier to the min/max, initializing an Attribute with the kwargs supplied
 - `remove_mod(attr_type, modifier)` - remove a modifier from min or max
 - `serialize()` - returns a dict representation of the attribute
-- `notify_observer(type)` - notify the attached observer with a specific notify type to trigger an update
 - `restore()` - restore the resource to max value
 - `deplete()` - deplete the resource to min value
 - `toggle_recharge_on()` - enable recharging
