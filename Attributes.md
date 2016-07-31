@@ -113,11 +113,7 @@ And then we try and access its class member variables:
     handler = someobj.cool_handler
 
 ## AttributeHandler
-The AttributeHandler allows adding, removing attributes, and pushing updates to the Character for storage. 
-
-AttributeHandler works by keeping an internal cache stored in `attributes` of the attributes that exist on a character. When the AttributeHandler is initialized and when a server reload occurs, the AttributeHandler reloads all the attributes on a character.
-
-When we update the cache, such as adding or removing attributes, we notify the observer to update the attributes stored on the Character-level.
+The AttributeHandler allows adding, removing attributes, and saving those changes to the Object.
 
 ### Properties and Functions
 - `attributes` - a dict mapping of Attribute_Name: Attribute() of attributes on a character
