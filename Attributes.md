@@ -1,4 +1,9 @@
 #Attributes
+## Overview
+Attributes in NextRPI allow you to define attributes that have base values, and flooring and ceiling values to rein in your attribute boundaries. Modifiers in NextRPI are fully supported, and follow the order of operations in calculating the end modified result. For example, if you had a 200% multiplier, then a -15 subtraction, the base value would be first multiplied by 2, then subtracted by 15. Modifiers also hold source information, if you'd like to keep track of what is modifying what.
+
+Resources also support any type of gauges you'd like to implement, such as health, mana, rocket power, etc. Resources can be customized to recharge at specific intervals, or set to not recharge at all.
+
 ## Installation
 ### Setup
 In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. The NextRPI's AttributeHandler will be stored as a database  attribute on the Object. This function should be decorated with `lazy_property`. 
