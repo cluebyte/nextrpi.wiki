@@ -1,9 +1,9 @@
 #Attributes
 ## Installation
 ### Setup
-In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. The AttributeHandler will be stored as an attribute on the Object (eg. something that can be accessed via `obj.db.something`). This function should be decorated with the `lazy_property` decorator. 
+In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. The NextRPI's AttributeHandler will be stored as a database  attribute on the Object. This function should be decorated with `lazy_property`. 
 
-More than one AttributeHandler can be stored on an Object if a unique name is supplied to the constructor. The default name of the attribute stored on an Object will be "attribute_handler". Please note that you should reserve the database attribute names that you are using to store NextRPI's AttributeHandlers.
+More than one AttributeHandler can be stored on an Object if a unique `db_name` is supplied to the constructor. The default `db_name` of the attribute stored on an Object will be "attribute_handler". Please note that you should reserve the database attribute names that you are using to store NextRPI's AttributeHandlers.
 
 **NOTE**: Do not add more than one AttributeHandler with the **SAME** database attribute name. If you add more than one of NextRPI's AttributeHandler objects to an Object, you should name them uniquely, or they'll be stored as obj.db.attribute_handler and conflict with one another - unexpected behavior will result.
 
@@ -18,7 +18,7 @@ Example:
         def attribute_handler(self):
             return AttributeHandler(self)
 
-You can feel free to name this to something else for your game (eg. "resource_handler"). You should define a name for the `AttributeHandler` that is the same as the member variable name. For example, if you'd like to keep resource handling and attribute handling separate, initialize your resource handler and attribute handler like so:
+You can feel free to name this to something else for your game (eg. "resource_handler"). You should define a `db_name` for the `AttributeHandler` that is the same as the member variable name. For example, if you'd like to keep resource handling and attribute handling separate, initialize your resource handler and attribute handler like so:
 
     from evennia.utils import lazy_property
     from attributes.attribute_handler import AttributeHandler
@@ -31,7 +31,7 @@ You can feel free to name this to something else for your game (eg. "resource_ha
 
         @lazy_property
         def resource_handler(self):
-            return AttributeHandler(self, name="resource_handler")
+            return AttributeHandler(self, db_name="resource_handler")
 
 This will cut down on confusion for you and your code when you need to keep track of reserved database attribute names for your typeclasses.
 
@@ -65,31 +65,7 @@ Example, assuming we installed AttributeHandler as detailed above in the Install
                                      'type': "attribute",
                                })
 
-Or we can add attributes like this:
-
-    char.db.attribute_handler.add({ 
-                                     'name': "strength"
-                                     'base': 20,
-                                     'min': 0,
-                                     'max': 100,
-                                     'modifiers': [
-                                                   {
-                                                     'desc': 'rabies',
-                                                     'val': 10,
-                                                     'operator': '-',
-                                                     'dbref': 3,
-                                                     'typeclass': "Object"
-                                                   },
-                                                   {
-                                                     'desc': 'paralysis',
-                                                     'val': 0.25,
-                                                     'operator': '*',
-                                                     'dbref': 10,
-                                                     'typeclass': "Script"
-                                                   }],
-                                     'type': "attribute"})
-
-The former is more stable, however, since the actual database attribute name may be different from the defined Object member variable. If you use Evennia's AttributeHandler to try and fetch the database attribute, you must supply the correct `name` parameter you gave when you initialized the handler.
+Please note that if you try and use Evennia's AttributeHandler to try and fetch the database attribute that holds the handler, this will fail until you call on `someobj.attribute_handler` at least once to initialize it. If you want to access the handler via Evennia's AttributeHandler, you must supply the correct `db_name` parameter you gave when you initialized the handler. This is not recommended behavior, however, as abstracting the details of how it's stored in the Object property allows you to flexibly reference it in other code by the property name, even if you change the internal database name you store the handler under.
 
 If we define SomeObject like this:
 
