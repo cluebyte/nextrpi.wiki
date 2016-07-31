@@ -91,14 +91,14 @@ Or we can add attributes like this:
 
 The former is more stable, however, since the actual database attribute name may be different from the defined Object member variable. If you use Evennia's AttributeHandler to try and fetch the database attribute, you must supply the correct `name` parameter you gave when you initialized the handler.
 
-Example:
+If we define SomeObject like this:
 
     class SomeObject(Object):
         @lazy_property
         def cool_handler(self):
             return AttributeHandler(self, name="wicked_fun")
 
-
+And then we try and access its class member variables:
 
     import evennia 
 
