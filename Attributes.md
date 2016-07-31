@@ -1,7 +1,7 @@
 #Attributes
 ## Installation
 ### Setup
-In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. This function should be decorated with the `lazy_property` decorator. More than one AttributeHandler can be defined on an Object if a unique category is supplied to the constructor. The default category is `attributes`. All attributes will be stored with this category, in order to quickly fetch all attributes associated to the handler.
+In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. This function should be decorated with the `lazy_property` decorator. More than one AttributeHandler can be defined on an Object if a unique category is supplied to the constructor. The default name that the attribute handler database attribute will be "attribute_handler". You can feel free to name this to something else for your game (eg. "resource_handler"). **NOTE**: Do not add more than one AttributeHandler with the **SAME** name. If you add more than one attribute handler to an object, you should name both of them unique names, or they'll both be stored as obj.db.attribute_handler and conflict with one another - unexpected behavior will result.
 
 Example:
     from evennia.utils import lazy_property
@@ -11,7 +11,9 @@ Example:
         # other properties defined
         @lazy_property
         def attribute_handler(self):
-            return AttributeHandler(self)
+            # note we can change the name initialized here to something else, so it can be referred
+            # to as obj.db.trait_handler. The default name is "attribute_handler".
+            return AttributeHandler(self, name="trait_handler")
 
 ### Adding New Attributes
 We currently have two types of attributes: `Attribute` and `Resource`. Attributes represent values that can be modified or remain static. Resources represent ... well, resources, or better recognized as gauges that can be used, such as health, or mana. 
@@ -73,22 +75,14 @@ AttributeHandler works by keeping an internal cache stored in `attributes` of th
 When we update the cache, such as adding or removing attributes, we notify the observer to update the attributes stored on the Character-level.
 
 ### Properties and Functions
-- `category` - string of the category name that we store all of our character attributes under
 - `attributes` - a dict mapping of Attribute_Name: Attribute() of attributes on a character
-- `char_dbref` - the dbref # of the character object this handler is attached to
-- `character` - decorator to fetch the Character Object that this handler is attached to
-
-Special properties:
-- `observer` - observer that uses the [Observer Design pattern](https://en.wikipedia.org/wiki/Observer_pattern) to watch for any changes made to the attribute that requires updating the attribute stored at the Character-Level
 
 The functions available on the AttributeHandler are listed below, please look at the files for more details:
 - `all()` - fetch all attributes on the character
 - `get(name, default=None)` - get an attribute on the character or return default if it isn't found.
 - `add(**kwargs)` - add an attribute to the handler, initializing an Attribute with the kwargs supplied
 - `remove(name)` - remove an attribute by name
-- `notify_observer(type)` - notify the attached observer with a specific notify type to trigger an update
 - `clear()` - clear all attributes on the character and handler
-- `populate_cache()` - populate the cache with all attributes on the character, this is called on server reload and handler initialization
 
 ## Attribute
 Attributes hold a numerical score that represents a character's base proficiency in some relevant characteristic. Some Fantasy games may define attributes as strength, agility, vitality, charisma, and wisdom, while a Star Wars-themed game might define Force-Power, Will, Force Alignment, etc. as attributes. Attributes support a min and max value, which prevents the base and cur_val from exceeding max or min.
@@ -101,15 +95,11 @@ Attributes hold a numerical score that represents a character's base proficiency
 - `max`- the ceiling of the attribute value
 - `modifiers` - a handler that tracks what modifiers are attached to this attribute, and allows adding, and removing modifiers
 
-Special properties:
-- `observer` - observer that uses the [Observer Design pattern](https://en.wikipedia.org/wiki/Observer_pattern) to watch for any changes made to the attribute that requires updating the attribute stored at the Character-Level
-
 The functions available on Attribute are listed below, please look at the files for more details:
 - `get_mod(desc, **kwargs)` - get a modifier on the attribute based on filter parameters
 - `add_mod(**kwargs)` - add an attribute to the handler, initializing an Attribute with the kwargs supplied
 - `remove_mod(modifier)` - remove a modifier from the attribute
 - `serialize()` - returns a dict representation of the attribute
-- `notify_observer(type)` - notify the attached observer with a specific notify type to trigger an update
 
 ## ModifierHandler
 The ModifierHandler allows adding, removing modifiers, and pushing updates to the Character for storage. 
@@ -153,22 +143,6 @@ The functions available on Modifier are listed below, please look at the files f
 Special functions on Modifier:
 - `factory(**kwargs)` - static factory method to create the right modifier according to operator
 
-## AttributeObserver
-AttributeObserver follows the Observer design pattern to push updates to the character when we need to update the attributes that are stored on the character. This occurs whenever we add/remove an attribute, or when we add/remove a modifier on an attribute. 
-
-### Properties and Functions
-- `char_dbref` - dbref of the character that this observer pushes updates to
-- `character` - decorator to fetch the Character Object that this handler is attached to
-- `category` - category key that the handler stores attributes under
-
-The functions available on AttributeObserver are listed below, please look at the files for more details:
-- `notify(type, **kwargs)` - performs an update based on the notify type (CREATE, UPDATE, DELETE)
-
-Special functions:
-- `_create(attr_name, serialized_data)` - store an attribute on the Character with the attribute name and dict representation of the attribute
-- `_update(attr_name, serialized_data)` - update an attribute on the Character with the attribute name and dict representation
-- `_delete(attr_name)` - delete an attribute on the Character with the attribute name
-
 ## Resource
 Resources represent attributes on a character that are consumed or used, such as health, or mana. Unlike attributes, resources can have recharge rates, and modifiers on their `min` and `max` member variables.
 
@@ -194,4 +168,4 @@ The functions available on Resource are listed below, please look at the files f
 - `recharge()` - add to the resource's current value by the recharge_rate amount
 
 ## Notes about Storage
-Evennia only supports pickling data stored as Python primitive types, immutable/mutable data structures (literals, lists, dicts, tuples, etc.), which means that the actual attribute information is stored as a dict at the Character-level. The handler abstracts these implementation details away. But at the granular level, the AttributeHandler, and Attribute have observers attached to them to ensure that we keep the attribute up to date whenever changes are made, such as adding, removing, and updating the attribute with modifiers.
+We store all of the attributes under NextRPI's AttributeHandler, so when we make a change to the Object (an Evennia typeclass, that is), we store a reference to the Evennia attribute object that we update every time there is a change. See the `save_wrapper.py` file for more information on what is happening behind the scenes when we perform an action that requires a save. Also look at [this Google Group discussion](https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/fI0pQTpvGkA) for Griatch Art's helpful explanation of how to go about saving custom objects.
