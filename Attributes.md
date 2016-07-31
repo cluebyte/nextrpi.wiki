@@ -98,12 +98,16 @@ Example:
         def cool_handler(self):
             return AttributeHandler(self, name="wicked_fun")
 
-    # assuming that someobj is an Object initialized in Evennia
+
+    import evennia 
+
+    someobj = evennia.search_object("MyObject")[0]
 
     # this will result in an error since you are essentially doing:
     # someobj.attributes.get("cool_handler"), and there is no attribute stored
     # under that name, it's stored under "wicked_fun", ie. someobj.db.wicked_fun
     handler = someobj.db.cool_handler
+
     # this will find the attribute handler
     handler = someobj.cool_handler
 
