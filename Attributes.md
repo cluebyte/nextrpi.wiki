@@ -99,6 +99,7 @@ Example:
             return AttributeHandler(self, name="wicked_fun")
 
 
+
     import evennia 
 
     someobj = evennia.search_object("MyObject")[0]
