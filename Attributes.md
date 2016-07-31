@@ -6,6 +6,7 @@ In order to use attributes on an Object (typeclass), add a function that passes 
 **NOTE**: Do not add more than one AttributeHandler with the **SAME** name. If you add more than one attribute handler to an object, you should name both of them unique names, or they'll both be stored as obj.db.attribute_handler and conflict with one another - unexpected behavior will result.
 
 Example:
+    
     from evennia.utils import lazy_property
     from attributes.attribute_handler import AttributeHandler
 
