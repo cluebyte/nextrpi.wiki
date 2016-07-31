@@ -29,6 +29,7 @@ You can feel free to name this to something else for your game (eg. "resource_ha
         def attribute_handler(self):
             return AttributeHandler(self)
 
+        @lazy_property
         def resource_handler(self):
             return AttributeHandler(self, name="resource_handler")
 
