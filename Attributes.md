@@ -1,7 +1,9 @@
 #Attributes
 ## Installation
 ### Setup
-In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. The AttributeHandler will be stored as an attribute on the Object (eg. something that can be accessed via `obj.db.something`). This function should be decorated with the `lazy_property` decorator. More than one AttributeHandler can be stored on an Object if a unique name is supplied to the constructor. The default name of the attribute stored on an Object will be "attribute_handler". You can feel free to name this to something else for your game (eg. "resource_handler"). 
+In order to use attributes on an Object (typeclass), add a function that passes the Object into the constructor and returns an `AttributeHandler`. The AttributeHandler will be stored as an attribute on the Object (eg. something that can be accessed via `obj.db.something`). This function should be decorated with the `lazy_property` decorator. 
+
+More than one AttributeHandler can be stored on an Object if a unique name is supplied to the constructor. The default name of the attribute stored on an Object will be "attribute_handler". 
 
 **NOTE**: Do not add more than one AttributeHandler with the **SAME** name. If you add more than one attribute handler to an object, you should name both of them unique names, or they'll both be stored as obj.db.attribute_handler and conflict with one another - unexpected behavior will result.
 
@@ -14,9 +16,21 @@ Example:
         # other properties defined
         @lazy_property
         def attribute_handler(self):
-            # note we can change the name initialized here to something else, 
-            # so it can be referred to as obj.db.trait_handler.
-            return AttributeHandler(self, name="trait_handler")
+            return AttributeHandler(self)
+
+You can feel free to name this to something else for your game (eg. "resource_handler"). You should define a name for the `AttributeHandler` that is the same as the member variable name. For example, if you'd like to keep resource handling and attribute handling separate, initialize your resource handler and attribute handler like so:
+
+    from evennia.utils import lazy_property
+    from attributes.attribute_handler import AttributeHandler
+
+    class Object(DefaultObject):
+        # other properties defined
+        @lazy_property
+        def attribute_handler(self):
+            return AttributeHandler(self)
+
+        def resource_handler(self):
+            return AttributeHandler(self, name="resource_handler")
 
 ### Adding New Attributes
 We currently have two types of attributes: `Attribute` and `Resource`. Attributes represent values that can be modified or remain static. Resources represent ... well, resources, or better recognized as gauges that can be used, such as health, or mana. 
