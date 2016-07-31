@@ -14,8 +14,8 @@ Example:
         # other properties defined
         @lazy_property
         def attribute_handler(self):
-            # note we can change the name initialized here to something else, so it can be referred
-            # to as obj.db.trait_handler. The default name is "attribute_handler".
+            # note we can change the name initialized here to something else, 
+            # so it can be referred to as obj.db.trait_handler.
             return AttributeHandler(self, name="trait_handler")
 
 ### Adding New Attributes
