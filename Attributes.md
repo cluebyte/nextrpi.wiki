@@ -33,6 +33,8 @@ You can feel free to name this to something else for your game (eg. "resource_ha
         def resource_handler(self):
             return AttributeHandler(self, name="resource_handler")
 
+This will cut down on confusion for you and your code when you need to keep track of reserved database attribute names for your typeclasses.
+
 ### Adding New Attributes
 We currently have two types of attributes: `Attribute` and `Resource`. Attributes represent values that can be modified or remain static. Resources represent ... well, resources, or better recognized as gauges that can be used, such as health, or mana. 
 
