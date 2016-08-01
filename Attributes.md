@@ -188,5 +188,17 @@ The functions available on Resource are listed below, please look at the files f
 - `toggle_recharge_off()` - disable recharging
 - `recharge()` - add to the resource's current value by the recharge_rate amount
 
+## DelayHandler
+### Overview
+The DelayHandler manages information about any kind of delays, imposed by Evennia's `util.delays` function, on an Object. 
+
+### Properties and Functions
+
+## Delay
+### Overview
+Delays are a wrapper class on top of Evennia's `util.delay` function, in order to decouple dependency on Evennia/Twisted syntax, since Evennia's own delay function is a thin wrapper on Twisted itself. Many of the granular details such as time remaining, and if a delay is still running or cancelled relies on Twisted syntax, as Evennia does not expose this in its own API.
+
+### Properties and Functions
+
 ## Notes about Storage
 We store all of the attributes under NextRPI's AttributeHandler, so when we make a change to the Object (an Evennia typeclass, that is), we store a reference to the Evennia attribute object that we update every time there is a change. See the `save_wrapper.py` file for more information on what is happening behind the scenes when we perform an action that requires a save. Also look at [this Google Group discussion](https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/fI0pQTpvGkA) for Griatch Art's helpful explanation of how to go about saving custom objects.
