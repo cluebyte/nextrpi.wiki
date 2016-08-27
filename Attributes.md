@@ -18,7 +18,7 @@ In order to use attributes on an Object (typeclass), instantiate a persistent DB
 ### Adding New Attributes
 We currently have two types of attributes: `Attribute` and `Resource`. Attributes represent values that can be modified or remain static. Resources represent ... well, resources, or better recognized as gauges that can be used, such as health, or mana. 
 
-To add an attribute, we need to provide a dict of the `Attribute` or `Resource` to the `add` method, or set it like any other Python class attribute. When we add a resource or attribute, `type` in the dict **must** be specified as either "attribute" or "resource".
+To add an attribute or resource, we need to provide a dict of the `Attribute` or `Resource` to the `add` method.
 
 Example, assuming we installed AttributeHandler as detailed above in the Installation section:
 
@@ -42,7 +42,6 @@ Example, assuming we installed AttributeHandler as detailed above in the Install
                                                      'dbref': 10,
                                                      'typeclass': "Script"
                                                    }],
-                                     'type': "attribute",
                                })
 
 ## AttributeHandler
@@ -116,6 +115,9 @@ The functions available on Modifier are listed below, please look at the files f
 
 Special functions on Modifier:
 - `factory(**kwargs)` - static factory method to create the right modifier according to operator
+
+## ResourceHandler
+### Properties and Functions
 
 ## Resource
 Resources represent attributes on a character that are consumed or used, such as health, or mana. Unlike attributes, resources can have recharge rates, and modifiers on their `min` and `max` member variables.
